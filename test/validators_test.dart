@@ -53,5 +53,5 @@ void main() {
       expect(validateYear('1'), isNull);
       expect(validateYear(' 8 '), isNull);
     });
-  }, skip: 'TODO(Step 2): remove this skip when validateEmail and validateYear are written');
+  });
 }
