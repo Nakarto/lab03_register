@@ -3,7 +3,7 @@
 // Event flow:
 //   onPressed → _register() → validate() → every validator
 //     invalid: red messages under the fields
-//     valid:   (Step 5) setState(_count++), SnackBar, clear
+//     valid:   setState(_count++), SnackBar 'Registered: <name> (<id>)', clear
 import 'package:flutter/material.dart';
 
 import 'validators.dart';
@@ -42,6 +42,19 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
+  void _register() {
+    if (!_formKey.currentState!.validate()) return;
+    final name = _name.text.trim();
+    final id = _id.text.trim();
+    setState(() => _count++);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Registered: $name ($id)')),
+    );
+    for (final c in [_name, _id, _email, _year]) {
+      c.clear();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,11 +88,7 @@ class _RegisterPageState extends State<RegisterPage> {
               validator: validateYear,
             ),
             const SizedBox(height: 16),
-            FilledButton(
-              // Step 5 replaces this with _register
-              onPressed: () => _formKey.currentState!.validate(),
-              child: const Text('Register'),
-            ),
+            FilledButton(onPressed: _register, child: const Text('Register')),
             const SizedBox(height: 16),
             Text('Registered: $_count'),
           ],
